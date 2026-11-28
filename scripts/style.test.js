@@ -12,11 +12,16 @@ test('card text uses the inherited sans-serif body font', () => {
   assert.ok(rules.every((r) => !/font-family/.test(r)), 'card text must not override the body font-family');
 });
 
-test('reader dots sit under the card image, not at the deck bottom', () => {
+test('reader dots overlay the bottom of the card image', () => {
   const rule = css.match(/\.reader-deck\.reader-ready \.reader-dots\s*\{[^}]*\}/);
   assert.ok(rule, 'expected an enhanced reader-dots rule');
-  assert.match(rule[0], /top:\s*calc\(46%/);
-  assert.ok(!/bottom:\s*12px/.test(rule[0]), 'dots must not be pinned to the deck bottom');
+  assert.match(rule[0], /top:\s*calc\(46% - 24px\)/);
+  assert.ok(!/top:\s*calc\(46% \+ 1px\)/.test(rule[0]), 'dots must sit over the image, not under it');
+});
+
+test('reader has no next-post bar styles', () => {
+  assert.ok(!/reader-next-post/.test(css), 'next-post bar rules must be removed');
+  assert.ok(!/next-post-label/.test(css), 'next-post label rules must be removed');
 });
 
 test('no mini-player override moves the dots, and core affordances survive', () => {

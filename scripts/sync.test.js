@@ -118,19 +118,19 @@ test('dots live inside the deck', () => {
   const { outDir } = setup([story()]);
   const html = postHtml(outDir, 'a-story');
   assert.ok(html.indexOf('class="reader-track"') < html.indexOf('class="reader-dot"'));
-  if (html.includes('class="reader-next-post"')) {
-    assert.ok(html.indexOf('class="reader-dot"') < html.indexOf('class="reader-next-post"'));
-  }
 });
 
-test('post links to the next story and wraps', () => {
+test('post has no next-story link', () => {
   const newer = story({ slug: 'newer', record: { title: 'Mới hơn', byline: '', source: '', createdAt: '2026-11-21T00:00:00.000Z', parts: [{ kind: 'main', text: 'a', image: '1.webp' }] } });
   const older = story({ slug: 'older', record: { title: 'Cũ hơn', byline: '', source: '', createdAt: '2026-11-20T00:00:00.000Z', parts: [{ kind: 'main', text: 'b', image: '1.webp' }] } });
   const { outDir } = setup([older, newer]);
-  assert.match(postHtml(outDir, 'newer'), /class="reader-next-post" href="\.\.\/older\/"/);
-  assert.match(postHtml(outDir, 'newer'), /class="next-post-title">Cũ hơn</);
-  assert.match(postHtml(outDir, 'older'), /class="reader-next-post" href="\.\.\/newer\/"/);
-  assert.match(postHtml(outDir, 'older'), /class="next-post-title">Mới hơn</);
+  for (const slug of ['newer', 'older']) {
+    const html = postHtml(outDir, slug);
+    assert.doesNotMatch(html, /reader-next-post/);
+    assert.doesNotMatch(html, /next-post-label/);
+    assert.doesNotMatch(html, /next-post-title/);
+    assert.doesNotMatch(html, /\.\.\/(older|newer)\//);
+  }
 });
 
 test('a single story has no next-post link', () => {
