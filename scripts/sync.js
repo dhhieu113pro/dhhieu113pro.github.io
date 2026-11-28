@@ -217,7 +217,6 @@ function syncStories({ dbPath = DEFAULT_DB, outDir = DEFAULT_OUT } = {}) {
   const catalogDocuments = [];
   for (let storyIndex = 0; storyIndex < stories.length; storyIndex++) {
     const story = stories[storyIndex];
-    const nextStory = stories.length > 1 ? stories[(storyIndex + 1) % stories.length] : null;
     const dir = path.join(postsDir, story.slug);
     fs.mkdirSync(dir, { recursive: true });
     const audioDir = path.join(outDir, 'assets', 'audio', story.slug);
@@ -285,11 +284,6 @@ ${cardsHtml}
 ${dotsHtml}
       </div>
     </div>
-${nextStory ? `    <a class="reader-next-post" href="../${nextStory.slug}/">
-      <span class="next-post-label">Tiếp theo</span>
-      <span class="next-post-title">${esc(nextStory.title)}</span>
-      <span class="next-post-arrow" aria-hidden="true">→</span>
-    </a>` : ''}
 ${story.source ? `    <p class="story-source">Nguồn: <a href="${esc(story.source)}">Bài gốc</a></p>\n` : ''}  </article>
   <nav class="back-link"><a href="../../">← Tất cả truyện</a></nav>`;
     fs.writeFileSync(path.join(dir, 'index.html'), shell(story.title, body, '../../', true, false, story.lead, false, hasLogo));
