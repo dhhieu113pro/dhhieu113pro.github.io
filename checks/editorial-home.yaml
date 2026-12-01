@@ -9,7 +9,7 @@ vars:
 
 steps:
   - setViewport: { width: 1024, height: 900 }
-  - goto: { url: '{{base}}/index.html', waitUntil: load }
+  - goto: { url: '{{base}}/stories/', waitUntil: load }
   - waitFor: '.cover-slide'
   - eval: |
       (() => {

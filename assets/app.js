@@ -6,7 +6,8 @@ function shouldIntercept(anchor, location) {
   const href = anchor.href;
   if (/^(#|mailto:|tel:|javascript:)/i.test(href)) return false;
   if (anchor.origin && anchor.origin !== location.origin) return false;
-  return true;
+  // Vie and all other sections need their own full document, not the story shell.
+  return /^\/(?:stories(?:\/(?:index\.html)?)?|posts\/[a-z0-9-]+(?:\/(?:index\.html)?)?)$/i.test(new URL(href, location.href).pathname);
 }
 
 function pageFor(root) {
@@ -53,11 +54,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
   function navigate(href, push) {
     fetch(href)
-      .then((response) => response.text())
+      .then((response) => {
+        if (!response.ok) throw new Error('Story page not available');
+        return response.text();
+      })
       .then((html) => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
-        swapDocument(document, doc);
         if (push) history.pushState({}, '', href);
+        swapDocument(document, doc);
         activate();
       })
       .catch(() => { window.location.href = href; });

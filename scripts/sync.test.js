@@ -149,7 +149,7 @@ test('post emits a scroll hint per card', () => {
 test('pages apply the stored theme before CSS', () => {
   const { outDir } = setup([story()]);
   const post = postHtml(outDir, 'a-story');
-  const home = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const home = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   for (const html of [post, home]) {
     assert.match(html, /localStorage\.getItem\('blog-theme'\)/);
     assert.match(html, /t === 'light' \|\| t === 'dark' \|\| t === 'auto'\) \? t : 'auto'/);
@@ -159,7 +159,7 @@ test('pages apply the stored theme before CSS', () => {
 
 test('both top bars have a theme toggle', () => {
   const { outDir } = setup([story()]);
-  for (const html of [postHtml(outDir, 'a-story'), fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')]) {
+  for (const html of [postHtml(outDir, 'a-story'), fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8')]) {
     assert.match(html, /class="theme-toggle" type="button" aria-label="Chế độ: Tự động"/);
     assert.equal((html.match(/class="theme-icon"/g) || []).length, 3);
   }
@@ -168,9 +168,9 @@ test('both top bars have a theme toggle', () => {
 test('theme script is cache-busted', () => {
   const { outDir } = setup([story()]);
   const post = postHtml(outDir, 'a-story');
-  const home = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const home = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.match(post, /src="\.\.\/\.\.\/assets\/theme\.js\?v=[0-9a-f]{8}" defer/);
-  assert.match(home, /src="assets\/theme\.js\?v=[0-9a-f]{8}" defer/);
+  assert.match(home, /src="\.\.\/assets\/theme\.js\?v=[0-9a-f]{8}" defer/);
   const cssVersion = post.match(/assets\/style\.css\?v=([0-9a-f]{8})/)[1];
   assert.equal(post.match(/assets\/theme\.js\?v=([0-9a-f]{8})/)[1], cssVersion);
 });
@@ -191,14 +191,14 @@ test('locks zoom on post pages', () => {
 
 test('keeps the home page zoomable', () => {
   const { outDir } = setup([story()]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.doesNotMatch(html, /user-scalable=no/);
 });
 
 test('generates a compact top bar', () => {
   const { outDir } = setup([story()]);
   const html = postHtml(outDir, 'a-story');
-  assert.match(html, /class="reader-back" href="\.\.\/\.\.\/" aria-label="Trở về"/);
+  assert.match(html, /class="reader-back" href="\.\.\/\.\.\/stories\/" aria-label="Trở về"/);
   assert.match(html, /class="reader-top-title">Tiêu đề</);
   assert.match(html, /class="reader-top-count" aria-live="polite">1 \/ 1</);
 });
@@ -227,7 +227,7 @@ test('escapes a quote inside the source URL attribute', () => {
 
 test('skips a database row whose record is null', () => {
   const { outDir } = setup([story({ record: null, skipImage: true })]);
-  assert.match(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'), /Chưa có câu chuyện nào\./);
+  assert.match(fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8'), /Chưa có câu chuyện nào\./);
 });
 
 test('rejects an uppercase slug', () => {
@@ -248,7 +248,7 @@ test('keeps other images when one part image is missing', () => {
 
 test('home page drops header and footer', () => {
   const { outDir } = setup([story()]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.doesNotMatch(html, /class="site-header"/);
   assert.doesNotMatch(html, /class="site-footer"/);
   assert.match(html, /<body class="home-picker">/);
@@ -256,7 +256,7 @@ test('home page drops header and footer', () => {
 
 test('home page keeps a screen-reader-only heading', () => {
   const { outDir } = setup([story()]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.match(html, /<h1 class="sr-only">Truyện<\/h1>/);
 });
 
@@ -264,11 +264,11 @@ test('home renders a cover per story with a read link', () => {
   const newer = story({ slug: 'newer', record: { title: 'Mới hơn', byline: '', source: '', createdAt: '2026-11-21T00:00:00.000Z', parts: [{ kind: 'main', text: 'a', image: '1.webp' }] } });
   const older = story({ slug: 'older', record: { title: 'Cũ hơn', byline: '', source: '', createdAt: '2026-11-20T00:00:00.000Z', parts: [{ kind: 'main', text: 'b', image: '1.webp' }] } });
   const { outDir } = setup([older, newer]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.equal((html.match(/class="cover-slide"/g) || []).length, 2);
   assert.equal((html.match(/class="cover-title"/g) || []).length, 2);
   assert.equal((html.match(/class="cover-image"/g) || []).length, 2);
-  assert.match(html, /class="cover-read" aria-label="Đọc: Mới hơn" href="posts\/newer\/"/);
+  assert.match(html, /class="cover-read" aria-label="Đọc: Mới hơn" href="\.\.\/posts\/newer\/"/);
   assert.match(html, /class="cover-title">Mới hơn</);
 });
 
@@ -276,11 +276,11 @@ test('home renders the feed top bar and enhancer', () => {
   const newer = story({ slug: 'newer', record: { title: 'Mới', byline: '', source: '', createdAt: '2026-11-21T00:00:00.000Z', parts: [{ kind: 'main', text: 'a', image: '1.webp' }] } });
   const older = story({ slug: 'older', record: { title: 'Cũ', byline: '', source: '', createdAt: '2026-11-20T00:00:00.000Z', parts: [{ kind: 'main', text: 'b', image: '1.webp' }] } });
   const { outDir } = setup([older, newer]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.match(html, /class="feed-brand">Termux\.io\.vn</);
   assert.match(html, /class="feed-count">1 \/ 2</);
   assert.match(html, /class="feed-next"/);
-  assert.match(html, /src="assets\/home\.js\?v=[0-9a-f]{8}" defer/);
+  assert.match(html, /src="\.\.\/assets\/home\.js\?v=[0-9a-f]{8}" defer/);
   const cssVersion = html.match(/assets\/style\.css\?v=([0-9a-f]{8})/)[1];
   assert.equal(html.match(/assets\/home\.js\?v=([0-9a-f]{8})/)[1], cssVersion);
 });
@@ -294,7 +294,7 @@ test('post pages keep the site header and footer', () => {
 
 test('a story without an image still gets a cover', () => {
   const { outDir } = setup([story({ skipImage: true })]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.equal((html.match(/class="cover-slide"/g) || []).length, 1);
   assert.match(html, /class="cover-title">Tiêu đề</);
   assert.doesNotMatch(html, /class="cover-image"/);
@@ -302,7 +302,7 @@ test('a story without an image still gets a cover', () => {
 
 test('renders a Vietnamese empty state when the database has no stories', () => {
   const { outDir } = setup([]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.match(html, /Chưa có câu chuyện nào\./);
 });
 
@@ -322,7 +322,7 @@ test('lists newer stories before older ones', () => {
     },
   });
   const { outDir } = setup([older, newer]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.ok(html.indexOf('Mới hơn') < html.indexOf('Cũ hơn'));
 });
 
@@ -398,14 +398,14 @@ test('every page links only to the topic page', () => {
 
 test('home topbar links to the topic page and keeps the brand text', () => {
   const { outDir } = setup([story()]);
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.match(html, /class="feed-brand">Termux\.io\.vn</);
-  assert.match(html, /class="feed-link" href="tam-su\/">Tâm sự<\/a>/);
+  assert.match(html, /class="feed-link" href="\.\.\/tam-su\/">Tâm sự<\/a>/);
 });
 
 test('home page carries its own description', () => {
   const { outDir } = setup([story()]);
-  assert.match(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'), /Đọc truyện tâm sự đời thường của người Việt/);
+  assert.match(fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8'), /Đọc truyện tâm sự đời thường của người Việt/);
 });
 
 test('a post page has exactly one theme toggle', () => {
@@ -421,11 +421,11 @@ test('the topic page has exactly one theme toggle', () => {
 
 test('home emits the brand mark only when the logo file exists', () => {
   const { dir, outDir } = setup([story()]);
-  assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'), /class="brand-mark"/);
+  assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8'), /class="brand-mark"/);
   fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true });
   fs.writeFileSync(path.join(outDir, 'assets', 'logo.png'), 'fake-png');
   syncStories({ dbPath: path.join(dir, 'stories.sqlite'), outDir });
-  assert.match(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'), /class="brand-mark" src="assets\/logo\.png\?v=[0-9a-f]{8}"/);
+  assert.match(fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8'), /class="brand-mark" src="\.\.\/assets\/logo\.png\?v=[0-9a-f]{8}"/);
 });
 
 test('storyParts drops the begin part and keeps the rest', () => {
@@ -570,13 +570,13 @@ test('sync refuses a matching hash when an mp3 is missing', () => {
 
 test('the home top bar always has one listen toggle', () => {
   const { outDir } = setupAudio({ hash: false });
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8');
   assert.equal((html.match(/class="listen-toggle"/g) || []).length, 1);
 });
 
 test('all generated pages load the SPA scripts from the shell', () => {
   const { outDir } = setup([story()]);
-  for (const file of ['index.html', 'tam-su/index.html', 'posts/a-story/index.html']) {
+  for (const file of ['stories/index.html', 'tam-su/index.html', 'posts/a-story/index.html']) {
     const html = fs.readFileSync(path.join(outDir, file), 'utf8');
     for (const script of ['app.js', 'reader.js', 'home.js']) {
       assert.match(html, new RegExp(`assets/${script}\\?v=[0-9a-f]{8}`));
@@ -586,7 +586,7 @@ test('all generated pages load the SPA scripts from the shell', () => {
 
 test('every page carries the persistent mini player in the shell', () => {
   const { outDir } = setup([story()]);
-  for (const file of ['index.html', 'tam-su/index.html', 'posts/a-story/index.html']) {
+  for (const file of ['stories/index.html', 'tam-su/index.html', 'posts/a-story/index.html']) {
     const html = fs.readFileSync(path.join(outDir, file), 'utf8');
     assert.match(html, /class="mini-player" hidden/);
     assert.match(html, /class="mini-player-toggle"/);
@@ -639,4 +639,13 @@ test('catalog sentences keep raw text with entities intact', () => {
     catalog(outDir).documents[0].sections[0].sentences.map((x) => x.text),
     ['a & b "quoted"'],
   );
+});
+
+test('story sync never replaces the Vie homepage', () => {
+  const { dir, outDir } = setup([story()]);
+  const live = path.join(outDir, 'index.html');
+  fs.writeFileSync(live, '<title>Vie</title>');
+  syncStories({ dbPath: path.join(dir, 'stories.sqlite'), outDir });
+  assert.equal(fs.readFileSync(live, 'utf8'), '<title>Vie</title>');
+  assert.match(fs.readFileSync(path.join(outDir, 'stories', 'index.html'), 'utf8'), /cover-feed/);
 });

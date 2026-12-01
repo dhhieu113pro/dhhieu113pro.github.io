@@ -11,7 +11,7 @@ vars:
 
 steps:
   - setViewport: { width: 360, height: 780 }
-  - goto: { url: '{{base}}/index.html', waitUntil: load }
+  - goto: { url: '{{base}}/stories/', waitUntil: load }
   - waitFor: '.cover-feed'
   - eval: |
       (() => { localStorage.removeItem('blog-listen'); return { ok: 'reset' }; })()

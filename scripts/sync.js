@@ -102,7 +102,7 @@ function shell(title, body, prefix, lockZoom = false, bare = false, description 
     ? 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'
     : 'width=device-width, initial-scale=1';
   const chrome = bare ? '' : `<header class="site-header">
-  <a class="site-title" href="${root}">${logo ? `<img class="brand-mark" src="${prefix}assets/logo.png?v=${assetVersion()}" alt="">` : ''}Termux.io.vn</a>
+  <a class="site-title" href="${root}stories/">${logo ? `<img class="brand-mark" src="${prefix}assets/logo.png?v=${assetVersion()}" alt="">` : ''}Termux.io.vn</a>
   <nav class="site-nav">
     <a href="${root}tam-su/">Tâm sự</a>
 ${showToggle ? themeToggle() : ''}  </nav>
@@ -269,7 +269,7 @@ ${lines}
     ).join('\n');
     const body = `  <article class="story">
     <div class="reader-topbar">
-      <a class="reader-back" href="../../" aria-label="Trở về">←</a>
+      <a class="reader-back" href="../../stories/" aria-label="Trở về">←</a>
       <h1 class="reader-top-title">${esc(story.title)}</h1>
       <span class="reader-top-count" aria-live="polite">1 / ${story.parts.length}</span>
 ${hasAudio ? `${listenToggle()}\n` : ''}${toggle}
@@ -285,7 +285,7 @@ ${dotsHtml}
       </div>
     </div>
 ${story.source ? `    <p class="story-source">Nguồn: <a href="${esc(story.source)}">Bài gốc</a></p>\n` : ''}  </article>
-  <nav class="back-link"><a href="../../">← Tất cả truyện</a></nav>`;
+  <nav class="back-link"><a href="../../stories/">← Tất cả truyện</a></nav>`;
     fs.writeFileSync(path.join(dir, 'index.html'), shell(story.title, body, '../../', true, false, story.lead, false, hasLogo));
   }
 
@@ -328,25 +328,26 @@ ${topicHtml}`;
   const heading = '  <h1 class="sr-only">Truyện</h1>\n';
   const list = stories.length
     ? `${heading}  <div class="feed-topbar">
-    <div class="feed-left">${hasLogo ? `<img class="brand-mark" src="assets/logo.png?v=${assetVersion()}" alt="">` : ''}<span class="feed-brand">Termux.io.vn</span></div>
-    <div class="feed-right"><span class="feed-count">1 / ${stories.length}</span><a class="feed-link" href="tam-su/">Tâm sự</a>
+    <div class="feed-left">${hasLogo ? `<img class="brand-mark" src="../assets/logo.png?v=${assetVersion()}" alt="">` : ''}<span class="feed-brand">Termux.io.vn</span></div>
+    <div class="feed-right"><span class="feed-count">1 / ${stories.length}</span><a class="feed-link" href="../tam-su/">Tâm sự</a>
 ${listenToggle()}
 ${toggle}
     </div>
   </div>
   <div class="cover-feed">
 ${stories.map((story) => `    <section class="cover-slide">
-${story.cover ? `      <img class="cover-image" src="${esc(story.cover.replace('../../', ''))}" alt="">\n` : ''}      <div class="cover-shade"></div>
+${story.cover ? `      <img class="cover-image" src="${esc(story.cover.replace('../../', '../'))}" alt="">\n` : ''}      <div class="cover-shade"></div>
       <div class="cover-content">
         <h2 class="cover-title">${esc(story.title)}</h2>
         <p class="cover-meta">${esc(story.byline)}${story.byline && story.date ? ' · ' : ''}${esc(story.date)}</p>
-        <a class="cover-read" aria-label="Đọc: ${esc(story.title)}" href="posts/${story.slug}/">Đọc ngay</a>
+        <a class="cover-read" aria-label="Đọc: ${esc(story.title)}" href="../posts/${story.slug}/">Đọc ngay</a>
       </div>
     </section>`).join('\n')}
   </div>
   <button class="feed-next" aria-label="Truyện tiếp" type="button">↓</button>`
     : `${heading}  <p class="empty-state">${EMPTY_STATE}</p>`;
-  fs.writeFileSync(path.join(outDir, 'index.html'), shell('Truyện', list, '', false, true, HOME_DESC, false, hasLogo));
+  fs.mkdirSync(path.join(outDir, 'stories'), { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'stories', 'index.html'), shell('Truyện', list, '../', false, true, HOME_DESC, false, hasLogo));
 
   console.log(`Synced ${stories.length} story(ies) into ${outDir}`);
   return stories;

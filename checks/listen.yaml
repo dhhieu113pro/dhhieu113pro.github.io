@@ -19,7 +19,7 @@ vars:
 steps:
   # ---------- Home page: default ON, explicit off persists ----------
   - setViewport: { width: 360, height: 780 }
-  - goto: { url: '{{base}}/index.html', waitUntil: load }
+  - goto: { url: '{{base}}/stories/', waitUntil: load }
   - waitFor: '.listen-toggle'
   - eval: |
       (() => {

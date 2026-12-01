@@ -7,7 +7,7 @@
     const loadMotion = () => {
       if (!canAnimate()) return;
       const script = document.createElement("script");
-      script.src = "./gsap.min.js";
+      script.src = "/vie/gsap.min.js";
       script.async = true;
       script.onload = () => {
         gsap = window.gsap;

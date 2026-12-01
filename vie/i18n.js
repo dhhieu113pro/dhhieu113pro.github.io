@@ -61,6 +61,7 @@
     "Close": "Đóng",
     "Vie information": "Thông tin về Vie",
     "Info": "Thông tin",
+    "Stories": "Truyện",
     "Privacy Policy": "Chính sách quyền riêng tư",
     "Terms": "Điều khoản",
     "Vie. Offline AI Voice turns PDFs, EPUBs, TXT files, and your own text into speech on Android. Download a voice engine first, then listen offline.": "Vie. Offline AI Voice chuyển PDF, EPUB, TXT và văn bản của bạn thành giọng đọc trên Android. Tải bộ máy giọng đọc trước, sau đó bạn có thể nghe ngoại tuyến.",

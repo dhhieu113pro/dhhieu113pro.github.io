@@ -63,3 +63,12 @@ test('spa: swapDocument copies main, title, description and body class', () => {
   assert.equal(current.querySelector('meta[name="description"]').content, 'new desc');
   assert.equal(current.body.className, '');
 });
+
+test('spa: Vie, topic and other apps retain native navigation', () => {
+  for (const pathname of ['/', '/index.html', '/vie/', '/tam-su/', '/chess/', '/catalog.json']) {
+    assert.equal(shouldIntercept(anchor({ href: HERE.origin + pathname }), HERE), false, pathname);
+  }
+  for (const pathname of ['/stories/', '/stories/index.html', '/posts/x/index.html']) {
+    assert.equal(shouldIntercept(anchor({ href: HERE.origin + pathname }), HERE), true, pathname);
+  }
+});
