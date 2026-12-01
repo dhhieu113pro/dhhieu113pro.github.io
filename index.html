@@ -4,12 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vie. Offline AI Voice for Android</title>
-<meta name="description" content="Turn PDFs, EPUBs and notes into something you can listen to. Vie generates speech on your Android device and works offline after setup.">
+<meta name="description" content="Listen to PDFs, EPUBs, TXT files and notes on Android. Vie turns text into speech on your device and works offline after you download a voice engine.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Vie. Offline AI Voice">
+<meta property="og:url" content="https://termux.io.vn/">
 <meta property="og:title" content="Vie. Offline AI Voice for Android">
-<meta property="og:description" content="Listen to your PDFs, EPUBs and notes offline.">
-<meta property="og:image" content="https://termux.io.vn/vie/screens/26-epub-player.webp">
+<meta property="og:description" content="Listen to PDFs, EPUBs and notes offline with on-device AI voice.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://termux.io.vn/vie/share-vie.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vie Offline AI Voice artwork with the Android EPUB player and PDF, EPUB and TXT format labels.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vie. Offline AI Voice for Android">
+<meta name="twitter:description" content="Listen to PDFs, EPUBs and notes offline with on-device AI voice.">
+<meta name="twitter:image" content="https://termux.io.vn/vie/share-vie.jpg">
+<meta name="twitter:image:alt" content="Vie Offline AI Voice artwork with the Android EPUB player and PDF, EPUB and TXT format labels.">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://termux.io.vn/#website",
+      "url": "https://termux.io.vn/",
+      "name": "Vie. Offline AI Voice"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://termux.io.vn/#vie",
+      "url": "https://termux.io.vn/",
+      "name": "Vie. Offline AI Voice",
+      "description": "Listen to PDFs, EPUBs, TXT files and notes on Android. Vie turns text into speech on your device and works offline after you download a voice engine.",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "image": "https://termux.io.vn/vie/share-vie.jpg",
+      "screenshot": "https://termux.io.vn/vie/screens/26-epub-player.webp",
+      "inLanguage": [
+        "en",
+        "vi"
+      ]
+    }
+  ]
+}</script>
 <link rel="canonical" href="https://termux.io.vn/">
 <link rel="icon" href="/vie/logo.png" type="image/png">
 <script>
@@ -20,9 +59,9 @@ try {
     document.querySelector('meta[name="theme-color"]').content = "#151515";
 } catch {}
 </script>
-<link rel="stylesheet" href="/vie/site.css?v=4">
-<script defer src="/vie/i18n.js?v=4"></script>
-<script defer src="/vie/site.js?v=4"></script>
+<link rel="stylesheet" href="/vie/site.css?v=5">
+<script defer src="/vie/i18n.js?v=5"></script>
+<script defer src="/vie/site.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,13 +91,13 @@ try {
  <p class="eyebrow">Make your reading listenable</p>
  <h2>From the page to your headphones.</h2>
  <div class="features">
-  <article><div class="symbol" aria-hidden="true">Aa</div><h3>Read what you bring</h3><p>Import a PDF, EPUB or TXT file, or type or paste text into Vie.</p></article>
-  <article><div class="symbol" aria-hidden="true">◒</div><h3>Choose how it sounds</h3><p>Browse voices and adjust the speaking speed and the pause between paragraphs.</p></article>
-  <article><div class="symbol" aria-hidden="true">▤</div><h3>Keep your place</h3><p>Jump to a PDF page or EPUB chapter, or let Vie continue from one section to the next.</p></article>
+  <article data-motion-reveal><div class="symbol" aria-hidden="true">Aa</div><h3>Read what you bring</h3><p>Import a PDF, EPUB or TXT file, or type or paste text into Vie.</p></article>
+  <article data-motion-reveal><div class="symbol" aria-hidden="true">◒</div><h3>Choose how it sounds</h3><p>Browse voices and adjust the speaking speed and the pause between paragraphs.</p></article>
+  <article data-motion-reveal><div class="symbol" aria-hidden="true">▤</div><h3>Keep your place</h3><p>Jump to a PDF page or EPUB chapter, or let Vie continue from one section to the next.</p></article>
  </div>
 </div></section>
 <section class="shell demo-wrap" id="voice-demo" aria-labelledby="demo-title">
- <div class="demo">
+ <div class="demo" data-motion-reveal>
   <div><p class="eyebrow">Try a voice sample</p><h2 id="demo-title">Text, out loud.</h2><p class="sample">“The river was quiet, and the first light of morning reached the bridge.”</p><p class="fine">This demo uses a local voice from your browser or device, not one of Vie’s AI voices. Nothing is recorded or sent.</p></div>
   <div class="audio-panel">
    <div class="wave" aria-hidden="true"><i style="--level:14%"></i><i style="--level:24%"></i><i style="--level:38%"></i><i style="--level:21%"></i><i style="--level:44%"></i><i style="--level:60%"></i><i style="--level:32%"></i><i style="--level:18%"></i><i style="--level:43%"></i><i style="--level:69%"></i><i style="--level:50%"></i><i style="--level:28%"></i><i style="--level:57%"></i><i style="--level:78%"></i><i style="--level:55%"></i><i style="--level:33%"></i><i style="--level:50%"></i><i style="--level:71%"></i><i style="--level:37%"></i><i style="--level:26%"></i><i style="--level:54%"></i><i style="--level:44%"></i><i style="--level:24%"></i><i style="--level:13%"></i></div>
@@ -99,7 +138,6 @@ try {
       <p>Use Vie with documents and audio you have permission to use. Before sharing an export, check that you have the right to share the source material.</p>
       <p>Speech engines, voices, and third-party components are subject to their own licenses and any stated use restrictions. See the <a href="https://github.com/dhhieu113pro/vie/blob/main/NOTICE.md">engine and third-party notices</a> and Vie’s in-app open-source credits.</p>
     </div></details>
-    <a class="footer-domain" href="/stories/">Stories</a>
   </div>
 </div></footer>
 <dialog id="footer-modal" aria-labelledby="footer-modal-title">

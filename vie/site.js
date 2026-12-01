@@ -12,10 +12,24 @@
       script.onload = () => {
         gsap = window.gsap;
         if (!gsap || !canAnimate()) return;
-        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-          // Content is never hidden by CSS and starts readable before this optional script arrives.
-          gsap.fromTo(".hero-art .phone", { y: 9 }, { y: 0, duration: 0.55, ease: "power2.out", clearProps: "transform" });
-          gsap.fromTo(".hero-art .orbit", { opacity: .56 }, { opacity: 1, duration: .75, stagger: .08, ease: "power2.out", clearProps: "opacity" });
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", (context) => {
+          if (!("IntersectionObserver" in window) || !canAnimate()) return;
+          const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              observer.unobserve(entry.target);
+              if (!canAnimate()) continue;
+              context.add(() => gsap.fromTo(entry.target,
+                { opacity: 0.55, y: 18 },
+                { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", clearProps: "opacity,transform" }
+              ));
+            }
+          }, { threshold: 0.20 });
+          // Don't hide or move content a visitor has already scrolled to.
+          for (const section of document.querySelectorAll("[data-motion-reveal]")) {
+            if (section.getBoundingClientRect().top > innerHeight) observer.observe(section);
+          }
+          return () => observer.disconnect();
         });
       };
       document.head.append(script);

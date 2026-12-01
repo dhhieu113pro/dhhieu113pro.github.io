@@ -2,8 +2,8 @@
   "use strict";
   const vi = {
     "Vie. Offline AI Voice for Android": "Vie. Giọng đọc AI ngoại tuyến cho Android",
-    "Turn PDFs, EPUBs and notes into something you can listen to. Vie generates speech on your Android device and works offline after setup.": "Nghe PDF, EPUB và ghi chú với Vie. Ứng dụng tạo giọng đọc ngay trên thiết bị Android và dùng được ngoại tuyến sau khi thiết lập.",
-    "Listen to your PDFs, EPUBs and notes offline.": "Nghe PDF, EPUB và ghi chú ngoại tuyến.",
+    "Listen to PDFs, EPUBs, TXT files and notes on Android. Vie turns text into speech on your device and works offline after you download a voice engine.": "Nghe PDF, EPUB và ghi chú với Vie. Ứng dụng tạo giọng đọc ngay trên thiết bị Android và dùng được ngoại tuyến sau khi thiết lập.",
+    "Listen to PDFs, EPUBs and notes offline with on-device AI voice.": "Nghe PDF, EPUB và ghi chú ngoại tuyến với giọng đọc AI ngay trên thiết bị.",
     "Skip to content": "Chuyển đến nội dung",
     "Offline AI Voice": "Giọng đọc AI ngoại tuyến",
     "Main": "Điều hướng chính",
@@ -61,7 +61,6 @@
     "Close": "Đóng",
     "Vie information": "Thông tin về Vie",
     "Info": "Thông tin",
-    "Stories": "Truyện",
     "Privacy Policy": "Chính sách quyền riêng tư",
     "Terms": "Điều khoản",
     "Vie. Offline AI Voice turns PDFs, EPUBs, TXT files, and your own text into speech on Android. Download a voice engine first, then listen offline.": "Vie. Offline AI Voice chuyển PDF, EPUB, TXT và văn bản của bạn thành giọng đọc trên Android. Tải bộ máy giọng đọc trước, sau đó bạn có thể nghe ngoại tuyến.",

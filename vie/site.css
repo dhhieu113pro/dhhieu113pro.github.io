@@ -43,9 +43,31 @@ dialog img{max-height:calc(100vh - 176px);max-height:calc(100dvh - 176px);touch-
 .footer-menu{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.2rem}
 .footer-menu summary{list-style:none;color:var(--muted);font-size:.95rem;font-weight:650;text-decoration:underline;text-underline-offset:.25em;padding:.5rem 0}
 .footer-menu summary::-webkit-details-marker{display:none}
-.footer-menu summary:hover,.footer-menu .footer-domain:hover{color:var(--ink)}
+.footer-menu summary:hover{color:var(--ink)}
 .footer-copy{max-width:66ch}.footer-copy h3{font-size:1.12rem;margin:1.2rem 0 .55rem;letter-spacing:normal}
 .footer-copy p{color:var(--muted);margin-bottom:.8rem}
 .footer-entry[open] .footer-copy{padding:.6rem .8rem;background:var(--card);border:1px solid var(--edge);border-radius:.6rem}
 #footer-modal{width:min(590px,calc(100% - 28px));padding:1rem 1rem .5rem}
 #footer-modal .modal-head{position:sticky;top:-1rem;background:var(--card);border-bottom:1px solid var(--edge);margin:-1rem -1rem .75rem;padding:.75rem 1rem;z-index:1}
+
+/* A visible first-paint entrance, not dependent on the animation script. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes vie-arrive {
+    from { opacity: .28; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes vie-orbit-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > .intro,
+  .hero-copy > .actions, .hero-copy > .hero-note, .hero-art .phone {
+    animation: vie-arrive .8s cubic-bezier(.19, 1, .32, 1) both;
+  }
+  .hero-copy > h1 { animation-delay: .10s; }
+  .hero-copy > .intro { animation-delay: .19s; }
+  .hero-copy > .actions, .hero-copy > .hero-note { animation-delay: .28s; }
+  .hero-art .phone { animation-delay: .18s; }
+  .hero-art .orbit { animation: vie-orbit-arrive 1s ease-out .14s both; }
+  .hero-art .orbit-two { animation-delay: .26s; }
+}
