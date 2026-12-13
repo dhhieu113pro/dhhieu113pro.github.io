@@ -1,29 +1,23 @@
 import { applyContext } from "./context-count-v2.js";
-const isV3 = new URLSearchParams(location.search).get("model") === "v3";
-const version = isV3 ? "v3" : "v2";
-const modelFile = "May-Mam-Tet-Chat-" + version + "-F16.gguf";
-const MODEL = new URL("./models/" + modelFile, import.meta.url);
+const MODEL = new URL("./models/May-Mam-Tet-Chat-v2-F16.gguf", import.meta.url);
 const WASM = new URL("./vendor/wllama-2.3.7.wasm", import.meta.url);
-const SIZE = isV3 ? 3143424 : 3127872;
-const SHA256 = isV3
-  ? "2204b3711feb9a1ddad2998b22769eeee641286381e4a1729686539aa882ead1"
-  : "4498a7ebadabafd0f37e39ee28d442584295ce1c7e50cf441ce753f554927f07";
+const SIZE = 3127872;
+const SHA256 = "4498a7ebadabafd0f37e39ee28d442584295ce1c7e50cf441ce753f554927f07";
 const contextTokens = 256;
 const maxOutput = 78;
 const $ = (s) => document.querySelector(s);
 const thread = $("#thread");
 const composer = $("#composer");
 const question = $("#question");
+const lessonPrompts = new Map([
+  ["temperature", "gợi ý 5 món Tết cho mùng 5."],
+  ["north", "Gợi ý 3 món cho Tết miền Bắc"],
+]);
+const example = lessonPrompts.get(new URLSearchParams(location.search).get("example"));
+if (example) question.value = example;
 const send = $("#send");
 const clear = $("#clear");
 const stop = $("#stop");
-$("#model-name").textContent = "Mây Mâm Tết Chat " + version;
-$("#download-model").href = MODEL.href;
-if (isV3) {
-  $("#model-v2").removeAttribute("aria-current");
-  $("#model-v3").setAttribute("aria-current", "page");
-}
-
 const temperature = $("#temperature");
 const temperatureValue = $("#temperature-value");
 const formatTemperature = value => value.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
@@ -51,7 +45,7 @@ function appendBubble(kind, text) {
   article.className = "bubble " + kind;
   const title = document.createElement("span");
   title.className = "speaker";
-  title.textContent = kind === "user" ? "Bạn" : kind === "error" ? "Trình duyệt" : "Mây · Model " + version;
+  title.textContent = kind === "user" ? "Bạn" : kind === "error" ? "Trình duyệt" : "Mây · Model v2";
   const p = document.createElement("p");
   p.textContent = text;
   article.append(title, p);
@@ -101,7 +95,7 @@ async function fetchModel() {
   const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
     .map(byte => byte.toString(16).padStart(2, "0")).join("");
   if (digest !== SHA256) throw new Error("File model không vượt qua kiểm tra SHA-256.");
-  return new File([bytes], modelFile, { type: "application/octet-stream" });
+  return new File([bytes], "May-Mam-Tet-Chat-v2-F16.gguf", { type: "application/octet-stream" });
 }
 
 async function load() {
@@ -141,7 +135,7 @@ async function submit() {
     const tokens = await engine.tokenize(prompt);
     if (tokens.length + maxOutput + 2 > contextTokens) {
       status("Model đã sẵn sàng", "ready");
-      appendBubble("error", "Câu hỏi quá dài cho bản " + version + ". Hãy rút gọn rồi gửi lại.");
+      appendBubble("error", "Câu hỏi quá dài cho bản v2. Hãy rút gọn rồi gửi lại.");
       question.focus();
       return;
     }

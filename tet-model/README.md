@@ -6,19 +6,4 @@ Model: `May-Mam-Tet-Chat-v2-F16.gguf`, SHA-256 `4498a7ebadabafd0f37e39ee28d44258
 
 Runtime: `@wllama/wllama@2.3.7` from the npm registry ([project and source](https://github.com/ngxson/wllama)), distributed under the included MIT notice. The bundle and single-thread WASM are served from this site; no CDN is needed to chat.
 
-## Thử số lượng món với v3
-
-Open `?model=v3` (or select v3 on the page) for the count-focused experiment;
-v2 remains the default. V3 adds menu-count examples through ten distinct dishes.
-It is not guaranteed to honor all quantities, regional preferences or long,
-conflicting instructions. The raw model's reply is never padded by JavaScript.
-V3 GGUF SHA-256: `2204b3711feb9a1ddad2998b22769eeee641286381e4a1729686539aa882ead1`.
-
-At temperature 0 in llama.cpp b13171 (78 output tokens), v3 passed 24/31
-count prompts and 4/8 long prompts, compared with v2's 7/31 and 0/8.
-It returned ten distinct vegetarian dishes for the original user prompt and a
-longer variant. It still missed the shorter target in a long “8, then change
-to 3” request and misread greeting-only and thanks-only long prompts.
-Short basic dialogue: 16/17 (v2 14/17); original menu smoke: 5/6 (v2 6/6).
-Tests used separate question text, a fixed dish catalog and deterministic
-sampling; these figures do not measure general accuracy.
+For LearnLLM, `?example=temperature` and `?example=north` fill a fixed lesson prompt without sending it. The web demo uses Mây v2.
