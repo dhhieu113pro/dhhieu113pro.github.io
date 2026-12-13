@@ -2,7 +2,7 @@
   "use strict";
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const canAnimate = () => motion.matches && !navigator.connection?.saveData;
-  let gsap, wave;
+  let gsap;
   if (canAnimate()) {
     const loadMotion = () => {
       if (!canAnimate()) return;
@@ -145,73 +145,22 @@
     info.addEventListener("close", () => footerOrigin?.focus({ preventScroll: true }));
   }
 
-  const button = document.querySelector("#speak");
-  const status = document.querySelector("#voice-status");
-  const synth = window.speechSynthesis;
-  let utterance;
-  const t = (key) => window.vieTranslate?.(key) ?? key;
-  const idleNote = "No autoplay. The sample starts only when you press play.";
-  let currentNote = idleNote;
-  const showNote = (note) => { currentNote = note; status.textContent = t(note); };
-  const finish = (note) => {
-    utterance = null;
-    wave?.kill();
-    gsap?.set(".wave i", { clearProps: "transform" });
-    button.textContent = t("Play sample");
-    showNote(note);
-  };
-  motion.addEventListener?.("change", () => {
-    if (!canAnimate()) {
-      wave?.kill();
-      gsap?.set(".wave i", { clearProps: "transform" });
-    }
-  });
-  if (!synth || !window.SpeechSynthesisUtterance) {
-    showNote("Local speech is not supported by this browser.");
-    document.addEventListener("vie-language-change", () => showNote(currentNote));
-    return;
+  const samples = [...document.querySelectorAll(".voice-samples audio")];
+  const errorText = "Could not load this sample.";
+  const translate = () => window.vieTranslate?.(errorText) ?? errorText;
+  for (const sample of samples) {
+    const error = sample.nextElementSibling;
+    sample.addEventListener("play", () => {
+      for (const other of samples) {
+        if (other !== sample) other.pause();
+      }
+    });
+    sample.addEventListener("error", () => {
+      error.textContent = translate();
+      error.hidden = false;
+    });
+    document.addEventListener("vie-language-change", () => {
+      if (!error.hidden) error.textContent = translate();
+    });
   }
-  button.hidden = false;
-  button.textContent = t("Play sample");
-  showNote(idleNote);
-  document.addEventListener("vie-language-change", () => {
-    if (utterance) {
-      utterance.onend = utterance.onerror = null;
-      synth.cancel();
-      finish(idleNote);
-    } else {
-      button.textContent = t("Play sample");
-      showNote(currentNote);
-    }
-  });
-  button.addEventListener("click", () => {
-    if (utterance) {
-      const current = utterance;
-      current.onend = current.onerror = null;
-      synth.cancel();
-      finish("Sample stopped.");
-      return;
-    }
-    const lang = window.vieLanguage?.() ?? "en";
-    const voice = synth.getVoices().find(v => v.localService && v.lang.toLowerCase().split(/[-_]/)[0] === lang);
-    if (!voice) {
-      showNote("No matching local voice is available. You can still browse the screenshots.");
-      return;
-    }
-    const sample = new SpeechSynthesisUtterance(document.querySelector(".sample").textContent.trim().replace(/^“|”$/g, ""));
-    sample.voice = voice;
-    sample.lang = voice.lang;
-    sample.onstart = () => {
-      button.textContent = t("Stop sample");
-      showNote("Playing a local browser voice.");
-      if (gsap && canAnimate()) wave = gsap.to(".wave i", { scaleY: .42, duration: .38, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: .025, from: "center" } });
-    };
-    sample.onend = () => finish("Sample finished.");
-    sample.onerror = () => finish("The local voice could not play this sample.");
-    utterance = sample;
-    button.textContent = t("Stop sample");
-    showNote("Starting local voice…");
-    synth.speak(sample);
-  });
-  addEventListener("pagehide", () => { if (utterance) synth.cancel(); });
 })();

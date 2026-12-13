@@ -33,20 +33,15 @@
     "Browse voices and adjust the speaking speed and the pause between paragraphs.": "Chọn giọng đọc, chỉnh tốc độ và thời gian ngắt giữa các đoạn.",
     "Keep your place": "Tiếp tục từ chỗ đang nghe",
     "Jump to a PDF page or EPUB chapter, or let Vie continue from one section to the next.": "Chuyển đến trang PDF hoặc chương EPUB bạn muốn, hoặc để Vie tự đọc tiếp.",
-    "Text, out loud.": "Nghe văn bản thành tiếng.",
-    "“The river was quiet, and the first light of morning reached the bridge.”": "“Dòng sông yên ả, và ánh sáng đầu ngày chiếu lên cây cầu.”",
-    "This demo uses a local voice from your browser or device, not one of Vie’s AI voices. Nothing is recorded or sent.": "Mẫu này dùng giọng đọc có sẵn trên trình duyệt hoặc thiết bị, không phải giọng AI của Vie. Không thu âm hay gửi dữ liệu.",
-    "Play sample": "Phát mẫu",
-    "Stop sample": "Dừng phát",
-    "The sample player needs JavaScript and a local voice.": "Trình phát mẫu cần JavaScript và giọng đọc có sẵn trên thiết bị.",
-    "Local speech is not supported by this browser.": "Trình duyệt này không hỗ trợ đọc bằng giọng có sẵn trên thiết bị.",
-    "No autoplay. The sample starts only when you press play.": "Mẫu chỉ phát khi bạn bấm nút.",
-    "Sample stopped.": "Đã dừng phát mẫu.",
-    "No matching local voice is available. You can still browse the screenshots.": "Thiết bị không có giọng đọc cho ngôn ngữ này. Bạn vẫn có thể xem ảnh màn hình.",
-    "Playing a local browser voice.": "Đang phát giọng đọc trên thiết bị.",
-    "Sample finished.": "Đã phát xong.",
-    "The local voice could not play this sample.": "Không thể phát mẫu bằng giọng đọc trên thiết bị.",
-    "Starting local voice…": "Đang chuẩn bị giọng đọc…",
+    "Vietnamese storytelling voices": "Giọng đọc truyện tiếng Việt",
+    "Hear five story excerpts read by VieNeu Turbo.": "Nghe năm đoạn truyện do VieNeu Turbo đọc.",
+    "The samples play only when you press play.": "Mẫu chỉ phát khi bạn bấm nút.",
+    "Could not load this sample.": "Không tải được mẫu giọng này.",
+    "Bedtime story": "Truyện trước giờ ngủ",
+    "Adventure": "Truyện phiêu lưu",
+    "Folktale": "Truyện cổ tích",
+    "Mystery": "Truyện bí ẩn",
+    "Everyday story": "Truyện đời thường",
     "Real Android screenshots": "Ảnh màn hình thật trên Android",
     "A closer look at Vie.": "Khám phá giao diện Vie.",
     "Explore the library, voices, PDF player and EPUB chapter picker. Select a screen to open a larger view.": "Xem thư viện, các giọng đọc, trình phát PDF và bộ chọn chương EPUB. Chạm vào ảnh để phóng to.",
@@ -121,7 +116,7 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const raw = node.nodeValue, value = raw.trim();
-    if (!Object.hasOwn(vi, value) || node.parentElement.closest("#speak,#voice-status,#shot-title,[data-language-name]")) continue;
+    if (!Object.hasOwn(vi, value) || node.parentElement.closest("#shot-title,[data-language-name]")) continue;
     const i = raw.indexOf(value);
     nodes.push([node, raw.slice(0, i), value, raw.slice(i + value.length)]);
   }

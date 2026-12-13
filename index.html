@@ -59,9 +59,9 @@ try {
     document.querySelector('meta[name="theme-color"]').content = "#151515";
 } catch {}
 </script>
-<link rel="stylesheet" href="/vie/site.css?v=5">
-<script defer src="/vie/i18n.js?v=5"></script>
-<script defer src="/vie/site.js?v=5"></script>
+<link rel="stylesheet" href="/vie/site.css?v=6">
+<script defer src="/vie/i18n.js?v=6"></script>
+<script defer src="/vie/site.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,11 +98,45 @@ try {
 </div></section>
 <section class="shell demo-wrap" id="voice-demo" aria-labelledby="demo-title">
  <div class="demo" data-motion-reveal>
-  <div><p class="eyebrow">Try a voice sample</p><h2 id="demo-title">Text, out loud.</h2><p class="sample">“The river was quiet, and the first light of morning reached the bridge.”</p><p class="fine">This demo uses a local voice from your browser or device, not one of Vie’s AI voices. Nothing is recorded or sent.</p></div>
-  <div class="audio-panel">
-   <div class="wave" aria-hidden="true"><i style="--level:14%"></i><i style="--level:24%"></i><i style="--level:38%"></i><i style="--level:21%"></i><i style="--level:44%"></i><i style="--level:60%"></i><i style="--level:32%"></i><i style="--level:18%"></i><i style="--level:43%"></i><i style="--level:69%"></i><i style="--level:50%"></i><i style="--level:28%"></i><i style="--level:57%"></i><i style="--level:78%"></i><i style="--level:55%"></i><i style="--level:33%"></i><i style="--level:50%"></i><i style="--level:71%"></i><i style="--level:37%"></i><i style="--level:26%"></i><i style="--level:54%"></i><i style="--level:44%"></i><i style="--level:24%"></i><i style="--level:13%"></i></div>
-   <button id="speak" class="button primary" type="button" hidden>Play sample</button>
-   <p id="voice-status" class="fine" role="status" aria-live="polite">The sample player needs JavaScript and a local voice.</p>
+  <h2 id="demo-title">Vietnamese storytelling voices</h2>
+  <p>Hear five story excerpts read by VieNeu Turbo.</p>
+  <p class="fine">The samples play only when you press play.</p>
+  <div class="voice-samples">
+   <article class="voice-card">
+    <h3 id="voice-ngoc-huyen" lang="vi">Ngọc Huyền</h3>
+    <p class="voice-style">Bedtime story</p>
+    <blockquote lang="vi">Đêm ấy, chú mèo Mun cuộn tròn bên cửa sổ. Ngoài hiên, mưa nhẹ rơi trên chiếc lá sen.</blockquote>
+    <audio controls preload="none" aria-labelledby="voice-ngoc-huyen" src="/vie/audio/ngoc-huyen.mp3"></audio>
+    <p class="voice-error fine" role="status" hidden></p>
+   </article>
+   <article class="voice-card">
+    <h3 id="voice-hai-dang" lang="vi">Hải Đăng</h3>
+    <p class="voice-style">Adventure</p>
+    <blockquote lang="vi">Vừa qua khúc quanh, Nam thấy một cây cầu dây bắc qua vực sâu. Cậu hít một hơi rồi bước tới.</blockquote>
+    <audio controls preload="none" aria-labelledby="voice-hai-dang" src="/vie/audio/hai-dang.mp3"></audio>
+    <p class="voice-error fine" role="status" hidden></p>
+   </article>
+   <article class="voice-card">
+    <h3 id="voice-ngoc-linh" lang="vi">Ngọc Linh</h3>
+    <p class="voice-style">Folktale</p>
+    <blockquote lang="vi">Ngày xửa ngày xưa, ở một làng nhỏ ven sông, có cô bé biết lắng nghe tiếng nói của cây cỏ.</blockquote>
+    <audio controls preload="none" aria-labelledby="voice-ngoc-linh" src="/vie/audio/ngoc-linh.mp3"></audio>
+    <p class="voice-error fine" role="status" hidden></p>
+   </article>
+   <article class="voice-card">
+    <h3 id="voice-thien-minh" lang="vi">Thiện Minh</h3>
+    <p class="voice-style">Mystery</p>
+    <blockquote lang="vi">Chiếc đồng hồ vừa điểm nửa đêm thì có tiếng gõ cửa. Minh mở cửa ra. Trên thềm chỉ có một chiếc chìa khóa.</blockquote>
+    <audio controls preload="none" aria-labelledby="voice-thien-minh" src="/vie/audio/thien-minh.mp3"></audio>
+    <p class="voice-error fine" role="status" hidden></p>
+   </article>
+   <article class="voice-card">
+    <h3 id="voice-my-duyen" lang="vi">Mỹ Duyên</h3>
+    <p class="voice-style">Everyday story</p>
+    <blockquote lang="vi">Sáng chủ nhật, bà dắt Lan ra chợ. Hương bánh mì mới nướng thơm lừng từ đầu ngõ đến tận bến xe.</blockquote>
+    <audio controls preload="none" aria-labelledby="voice-my-duyen" src="/vie/audio/my-duyen.mp3"></audio>
+    <p class="voice-error fine" role="status" hidden></p>
+   </article>
   </div>
  </div>
 </section>
