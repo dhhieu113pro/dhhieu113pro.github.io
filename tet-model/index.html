@@ -11,7 +11,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:">
   <title>Mây Mâm Tết · Chat thử</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./chat-v2.js"></script>
+  <script type="module" src="./chat-context-v1.js"></script>
 </head>
 <body>
   <header class="top">
@@ -64,7 +64,7 @@
           <button id="send" class="send" type="submit">Gửi câu hỏi</button>
           <button id="stop" class="quiet" type="button" hidden>Dừng</button>
         </form>
-        <p class="fine">Mỗi câu chạy độc lập. Tin nhắn không gửi lên máy chủ. Lần đầu tải thêm khoảng 5,5 MB.</p>
+        <p class="fine">Trong phiên này, Mây có thể dùng lại số món, mùng, miền và chay/mặn khi bạn hỏi tiếp. Tải lại trang hoặc xóa chat sẽ đặt lại ngữ cảnh. Tin nhắn không gửi lên máy chủ. Lần đầu tải thêm khoảng 5,5 MB.</p>
       </div>
     </section>
   </main>
