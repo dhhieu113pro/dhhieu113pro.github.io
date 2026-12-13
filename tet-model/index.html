@@ -10,8 +10,8 @@
   <link rel="canonical" href="https://termux.io.vn/tet-model/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:">
   <title>Mây Mâm Tết · Chat thử</title>
-  <link rel="stylesheet" href="./style.css?v=temperature1">
-  <script type="module" src="./chat-temperature-v1.js"></script>
+  <link rel="stylesheet" href="./style.css?v=counts3">
+  <script type="module" src="./chat-model-v3.js"></script>
 </head>
 <body>
   <header class="top">
@@ -24,7 +24,7 @@
       <h1 id="intro-title">Mâm Tết,<br> hỏi Mây.</h1>
       <p class="intro-copy">Thử một AI nhỏ được huấn luyện từ đầu cho chủ đề món Tết. Hỏi một câu và xem model tự sinh câu trả lời.</p>
       <dl class="metadata">
-        <div><dt>Model</dt><dd>Mây Mâm Tết Chat v2</dd></div>
+        <div><dt>Model</dt><dd id="model-name">Mây Mâm Tết Chat v2</dd></div>
         <div><dt>Trọng số</dt><dd>GGUF F16 · 3,2 MB</dd></div>
         <div><dt>Môi trường</dt><dd>Trình duyệt · WebAssembly</dd></div>
       </dl>
@@ -32,7 +32,7 @@
         <summary>Bản thử · Có thể trả lời sai</summary>
         <p>Mây có thể sai về vùng miền, món chay, giá và phong tục. Đừng dùng kết quả để quyết định về dị ứng hoặc an toàn thực phẩm.</p>
       </details>
-      <a class="download" href="./models/May-Mam-Tet-Chat-v2-F16.gguf" download>Tải GGUF</a>
+      <a id="download-model" class="download" href="./models/May-Mam-Tet-Chat-v2-F16.gguf" download>Tải GGUF</a>
     </aside>
 
     <section class="chat" aria-labelledby="chat-title">
@@ -57,6 +57,10 @@
           <button type="button" data-prompt="Gợi ý 3 món cho Tết miền Bắc">3 món miền Bắc</button>
           <button type="button" data-prompt="Ngày mùng 2, gợi ý 4 món ăn chay cho cả nhà">4 món chay</button>
         </div>
+        <nav class="model-versions" aria-label="Phiên bản mô hình">
+          <a id="model-v2" href="./" aria-current="page">Mây v2</a>
+          <a id="model-v3" href="?model=v3">Mây v3 · thử đếm món</a>
+        </nav>
         <div class="temperature-control">
           <label for="temperature">Temperature</label>
           <input id="temperature" type="range" min="0" max="1.6" step="0.1" value="0" aria-describedby="temperature-help">

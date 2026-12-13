@@ -75,3 +75,7 @@ footer{margin-bottom:30px}
 .temperature-control input{width:100%;height:32px;margin:0;accent-color:var(--accent)}
 .temperature-control output{font-size:.8rem;font-variant-numeric:tabular-nums;text-align:right}
 .temperature-control small{grid-column:1/-1;font-size:.73rem;color:var(--soft)}
+
+.model-versions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.model-versions a{display:inline-flex;align-items:center;min-height:32px;padding:3px 11px;border:1px solid var(--line);border-radius:30px;color:var(--accent);font-size:.8rem;text-decoration:none}
+.model-versions a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:750}
