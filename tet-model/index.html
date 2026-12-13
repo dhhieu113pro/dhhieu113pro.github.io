@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5e9">
+  <meta name="description" content="Chat với Mây Mâm Tết, mô hình tiếng Việt chạy ngay trong trình duyệt. Thử gợi ý món Tết và xem giới hạn của bản thử nghiệm.">
+  <meta property="og:title" content="Mây Mâm Tết · Chat thử">
+  <meta property="og:description" content="Một mô hình tiếng Việt nhỏ, chạy trên thiết bị của bạn.">
+  <link rel="canonical" href="https://termux.io.vn/tet-model/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:">
+  <title>Mây Mâm Tết · Chat thử</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./chat.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="seal" aria-hidden="true">M</span><span>Mây Mâm Tết<small>Phòng thử mô hình</small></span></div>
+    <a class="home" href="/">Về termux.io.vn</a>
+  </header>
+  <main class="layout">
+    <aside class="intro" aria-labelledby="intro-title">
+      <p class="kicker">DEMO · TIẾNG VIỆT · V1</p>
+      <h1 id="intro-title">Mâm Tết,<br> hỏi Mây.</h1>
+      <p class="intro-copy">Thử một AI nhỏ được huấn luyện từ đầu cho chủ đề món Tết. Hỏi một câu và xem model tự sinh câu trả lời.</p>
+      <dl class="metadata">
+        <div><dt>Model</dt><dd>Mây Mâm Tết Chat v1</dd></div>
+        <div><dt>Trọng số</dt><dd>GGUF F16 · 2,9 MB</dd></div>
+        <div><dt>Môi trường</dt><dd>Trình duyệt · WebAssembly</dd></div>
+      </dl>
+      <details class="caveats">
+        <summary>Bản thử · Có thể trả lời sai</summary>
+        <p>Mây có thể sai về vùng miền, món chay, giá và phong tục. Bản này đạt 11/30 câu kiểm thử mở rộng. Đừng dùng kết quả để quyết định về dị ứng hoặc an toàn thực phẩm.</p>
+      </details>
+      <a class="download" href="./models/May-Mam-Tet-Chat-v1-F16.gguf" download>Tải GGUF</a>
+    </aside>
+
+    <section class="chat" aria-labelledby="chat-title">
+      <div class="chat-head">
+        <div>
+          <h2 id="chat-title">Chat với Mây</h2>
+          <p id="pill" class="status" role="status">Chưa tải model</p>
+        </div>
+        <button id="clear" type="button" class="quiet">Xóa chat</button>
+      </div>
+      <div id="thread" class="thread" aria-label="Cuộc trò chuyện" role="log" aria-live="polite">
+        <article class="bubble local">
+          <span class="speaker">Mây Mâm Tết</span>
+          <p>Chào bạn. Thử hỏi mình 5 món ăn ngày Tết nhé.</p>
+          <small>Lời chào có sẵn · câu tiếp theo do model sinh</small>
+        </article>
+      </div>
+      <div class="controls">
+        <div class="examples" aria-label="Câu hỏi mẫu">
+          <button type="button" data-prompt="gợi ý 5 món ăn ngày tết">5 món ngày Tết</button>
+          <button type="button" data-prompt="Gợi ý 3 món cho Tết miền Bắc">3 món miền Bắc</button>
+          <button type="button" data-prompt="Ngày mùng 2, gợi ý 4 món ăn chay cho cả nhà">4 món chay</button>
+        </div>
+        <progress id="progress" max="100" hidden aria-label="Tiến độ tải model"></progress>
+        <form id="composer">
+          <label class="sr" for="question">Câu hỏi cho Mây</label>
+          <textarea id="question" rows="2" maxlength="280" placeholder="Nhập câu hỏi về món Tết…" required></textarea>
+          <button id="send" class="send" type="submit">Gửi câu hỏi</button>
+          <button id="stop" class="quiet" type="button" hidden>Dừng</button>
+        </form>
+        <p class="fine">Mỗi câu chạy độc lập. Tin nhắn không gửi lên máy chủ. Lần đầu tải thêm khoảng 5 MB.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Thử nghiệm LearnLLM · chạy cục bộ trên thiết bị</footer>
+  <noscript>Hãy bật JavaScript để tải và chạy model.</noscript>
+</body>
+</html>
