@@ -125,26 +125,6 @@
     });
   }
 
-  const info = document.querySelector("#footer-modal");
-  if (typeof info.showModal === "function") {
-    let footerOrigin;
-    document.querySelectorAll(".footer-entry summary").forEach(summary => {
-      summary.setAttribute("aria-haspopup", "dialog");
-      summary.setAttribute("role", "button");
-      summary.tabIndex = 0;
-      summary.addEventListener("click", event => {
-        event.preventDefault();
-        footerOrigin = summary;
-        document.querySelector("#footer-modal-title").textContent = summary.textContent;
-        document.querySelector("#footer-modal-body").replaceChildren(...[...summary.nextElementSibling.childNodes].map(n => n.cloneNode(true)));
-        info.showModal();
-        document.querySelector("#close-footer").focus();
-      });
-    });
-    document.querySelector("#close-footer").addEventListener("click", () => info.close());
-    info.addEventListener("close", () => footerOrigin?.focus({ preventScroll: true }));
-  }
-
   const samples = [...document.querySelectorAll(".voice-samples audio")];
   const errorText = "Could not load this sample.";
   const translate = () => window.vieTranslate?.(errorText) ?? errorText;

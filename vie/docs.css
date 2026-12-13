@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; }
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem) 1.25rem;
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+  border-bottom: 1px solid GrayText;
+  padding-bottom: 1rem;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+a { text-underline-offset: .2em; }
+.brand { font-weight: 700; }
+[aria-current="page"] { font-weight: 700; }
+main { padding: 1rem 0 2rem; }
+h1, h2, h3 { line-height: 1.25; }
+h3 { margin: 1.6rem 0 .4rem; }
+p { margin: .5rem 0 1rem; }
+hr { margin: 2.5rem 0; border: 0; border-top: 1px solid GrayText; }

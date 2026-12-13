@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://termux.io.vn/</loc></url>
+  <url><loc>https://termux.io.vn/vie/about/</loc></url>
+  <url><loc>https://termux.io.vn/vie/privacy/</loc></url>
+  <url><loc>https://termux.io.vn/vie/terms/</loc></url>
 </urlset>

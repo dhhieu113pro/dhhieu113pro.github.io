@@ -59,9 +59,9 @@ try {
     document.querySelector('meta[name="theme-color"]').content = "#151515";
 } catch {}
 </script>
-<link rel="stylesheet" href="/vie/site.css?v=6">
-<script defer src="/vie/i18n.js?v=6"></script>
-<script defer src="/vie/site.js?v=6"></script>
+<link rel="stylesheet" href="/vie/site.css?v=7">
+<script defer src="/vie/i18n.js?v=7"></script>
+<script defer src="/vie/site.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -153,31 +153,12 @@ try {
 </main>
 <footer><div class="shell footer-inner">
   <a class="brand" href="/"><img src="/vie/logo.png" width="34" height="34" alt="">Vie<span class="brand-extra">Offline AI Voice</span></a>
-  <div class="footer-menu" role="group" aria-label="Vie information">
-    <details class="footer-entry"><summary>Info</summary><div class="footer-copy">
-      <p>Vie. Offline AI Voice turns PDFs, EPUBs, TXT files, and your own text into speech on Android. Download a voice engine first, then listen offline.</p>
-      <p>For the speech engine and its credits, see the <a href="https://github.com/dhhieu113pro/vie">Vie open-source project</a>.</p>
-    </div></details>
-    <details class="footer-entry"><summary>Privacy Policy</summary><div class="footer-copy">
-      <p>This summary describes how the standard Vie app for Android handles the data it needs to read aloud.</p>
-      <h3>What stays on your device</h3>
-      <p>Vie processes the documents you choose and the text you enter on your device. Your library, reading position, preferences, and generated audio are stored locally. No account is needed to read and listen.</p>
-      <h3>When Vie connects to the internet</h3>
-      <p>Engine and voice downloads connect to Termux.io.vn or providers such as GitHub and Hugging Face. These services may see ordinary request details, including your IP address. Vie does not send your documents or generated audio to those services to make speech.</p>
-      <h3>Sharing, backups, and deletion</h3>
-      <p>If you export or share audio, the destination receives a copy. Android may back up or transfer eligible app data depending on your settings. You can remove documents from the library and clear downloaded engines or generated audio in Settings.</p>
-      <p>You can also read the app’s privacy information in Vie under Settings → Privacy policy.</p>
-    </div></details>
-    <details class="footer-entry"><summary>Terms</summary><div class="footer-copy">
-      <p>Use Vie with documents and audio you have permission to use. Before sharing an export, check that you have the right to share the source material.</p>
-      <p>Speech engines, voices, and third-party components are subject to their own licenses and any stated use restrictions. See the <a href="https://github.com/dhhieu113pro/vie/blob/main/NOTICE.md">engine and third-party notices</a> and Vie’s in-app open-source credits.</p>
-    </div></details>
-  </div>
+  <nav class="footer-menu" aria-label="Vie information">
+    <a href="/vie/about/">Info</a>
+    <a href="/vie/privacy/">Privacy Policy</a>
+    <a href="/vie/terms/">Terms</a>
+  </nav>
 </div></footer>
-<dialog id="footer-modal" aria-labelledby="footer-modal-title">
-  <div class="modal-head"><h2 id="footer-modal-title"></h2><button class="button secondary" type="button" id="close-footer">Close</button></div>
-  <div id="footer-modal-body" class="footer-copy"></div>
-</dialog>
 <dialog id="shot-modal" aria-labelledby="shot-title"><div class="modal-head"><h2 id="shot-title"></h2><button class="button secondary" type="button" id="close-shot">Close</button></div><img id="modal-image" alt="" width="720" height="1440">
   <div class="modal-controls">
     <button type="button" id="shot-prev" class="icon-button" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
