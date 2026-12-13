@@ -19,6 +19,7 @@
     "Listen to your": "Nghe tài liệu",
     "own library.": "của bạn.",
     "Turn PDFs, EPUBs and notes into speech. Download a voice engine once, then listen on your device without an internet connection.": "Chuyển PDF, EPUB và ghi chú thành giọng đọc. Tải bộ máy giọng đọc một lần, rồi nghe ngay trên thiết bị mà không cần kết nối Internet.",
+    "Get Vie Voices on Google Play": "Tải Vie Voices trên Google Play",
     "See Vie in action": "Khám phá ứng dụng",
     "Try a voice sample": "Nghe thử giọng đọc",
     "On-device synthesis": "Tạo giọng đọc trên thiết bị",
@@ -115,9 +116,12 @@
   const t = (value) => current === "vi" ? (vi[value] ?? value) : value;
   window.vieTranslate = t;
   window.vieLanguage = () => current;
+  const playBadge = document.querySelector(".play-store-badge img");
   const applyLanguage = () => {
     current = selected === "auto" ? browserLang() : selected;
     root.lang = current;
+    const badgeSource = current === "vi" ? "/vie/google-play-vi.png" : "/vie/google-play-en.png";
+    if (playBadge && playBadge.getAttribute("src") !== badgeSource) playBadge.src = badgeSource;
     document.title = t("Vie. Offline AI Voice for Android");
     for (const [node,start,value,end] of nodes) node.nodeValue = start + t(value) + end;
     for (const [el,k,value] of attrs) {
